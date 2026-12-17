@@ -1,0 +1,3 @@
+-- Local development seed.
+-- Auth users cannot be created reliably from SQL, so create businesses through
+-- the signup screen. Each signup makes one business and one owner membership.

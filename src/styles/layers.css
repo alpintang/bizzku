@@ -1,0 +1,8 @@
+/* Cascade order for the app.
+ *
+ * Astryx component styles sit above Tailwind's reset and base layers, so its
+ * buttons, cards and fields keep their painted surfaces. Tailwind utilities
+ * stay last, so our own sizing and placement classes still win. BoardUI's
+ * theme.css tokens and the app's unlayered rules come after all layers.
+ */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;

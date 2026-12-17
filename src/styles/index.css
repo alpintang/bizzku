@@ -1,0 +1,925 @@
+/* BoardUI foundations (Tailwind entry, theme tokens, type scale, animations). */
+@import './globals.css';
+/* The landing page, on the brand sheet: green bands, paper ground. */
+@import './landing.css';
+
+/* --------------------------------------------------------------------------
+   Bizzku: the Bizzku brand, on every screen.
+   Bizz Blue leads, Cloud is the page ground, Lavender the quiet surface,
+   Midnight the text, Bizz Yellow the spark. Alert Red is danger only.
+   These come after BoardUI's theme, so they win on shared names.
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-cream: #e4e6fd; /* Lavender: cards and quiet panels */
+  --color-cream-deep: #d6d9fb; /* shelf edge */
+  --color-line: #c9ccf5;
+  --color-ink: #0f0f31; /* Midnight: text */
+  --color-ink-soft: #53557a; /* Slate: second text, quiet labels */
+  --color-primary: #2a3aff; /* Bizz Blue: main controls */
+  --color-primary-deep: #1c2ae0;
+  --color-primary-soft: #e4e6fd;
+  --color-accent: #c22b38; /* Alert Red: danger only */
+  --color-accent-deep: #9a1f2b;
+  --color-accent-soft: #fbe4e6;
+  --color-leaf: #2a3aff; /* Bizz Blue: paid, ready, live */
+  --color-brand: #2a3aff; /* Bizz Blue: the top nav */
+  --color-leaf-soft: #e4e6fd;
+  --color-paper: #f4f4fe; /* Cloud: page ground */
+  --color-sun: #ffe35b; /* Bizz Yellow: the spark */
+  --color-night: #0f0f31;
+  --color-night-soft: #16163f;
+  --color-night-line: #2a2a5c;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   BoardUI semantic tokens, re-tinted to the shelf.
+   Every BoardUI component reads these, so inputs, switches, dialogs and chips
+   follow the same palette in both themes. Text tokens are solid colours.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Cloud is the page ground in light mode. White cards sit on top. */
+  --color-background-full: #f4f4fe;
+  --color-background-primary-default: #ffffff;
+  --color-background-primary-hover: #eceefe;
+  --color-background-primary-active: #e4e6fd;
+  --color-background-secondary-default: #e4e6fd;
+  --color-background-secondary-hover: #d8dbfb;
+  --color-background-tertiary-default: #d8dbfb;
+  --color-background-tertiary-hover: #c9ccf8;
+
+  --color-text-primary: #0f0f31;
+  --color-text-secondary: #53557a;
+  --color-text-tertiary: #6a6c92;
+  --color-text-placeholder: #7a7ca0;
+
+  --color-border-button-default: #c9ccf5;
+  --color-border-button-hover: #a3a7e0;
+  --color-border-button-active: #2a3aff;
+  --color-border-focus-ring: #2a3aff;
+
+  /* Accent ramp used by switches, checks and selection. Bizz Blue. */
+  --color-accent-400: #5c6bff;
+  --color-accent-500: #2a3aff;
+  --color-accent-600: #1e2ee6;
+  --color-accent-700: #1624bf;
+  --color-accent-800: #101b99;
+  --color-accent-900: #0b1473;
+
+  --color-control-indicator-background: #ffffff;
+  --color-control-indicator-background-subtle: #e4e6fd;
+
+  --color-status-lime-background: #e4e6fd;
+  --color-status-lime-text: #1e2ee6;
+  --color-status-rose-background: #fbe4e6;
+  --color-status-rose-text: #a11f2b;
+  --color-status-blue-background: #e4e6fd;
+  --color-status-blue-text: #53557a;
+}
+
+.dark {
+  --color-background-full: #0f0f31;
+  --color-background-primary-default: #16163f;
+  --color-background-primary-hover: #1d1d4d;
+  --color-background-primary-active: #26265e;
+  --color-background-secondary-default: #13133a;
+  --color-background-secondary-hover: #1e1e52;
+  --color-background-tertiary-default: #1e1e52;
+  --color-background-tertiary-hover: #292962;
+
+  --color-text-primary: #f4f4fe;
+  --color-text-secondary: #c3c6e8;
+  --color-text-tertiary: #a6a9d2;
+  --color-text-placeholder: #8e90b8;
+
+  --color-border-button-default: #2e2e66;
+  --color-border-button-hover: #44448a;
+  --color-border-button-active: #ffb3bc;
+  --color-border-focus-ring: #ffe35b;
+
+  --color-accent-400: #ffe35b;
+  --color-accent-500: #ffe35b;
+  --color-accent-600: #ffd21f;
+  --color-accent-700: #e0b800;
+  --color-accent-800: #b39400;
+  --color-accent-900: #7a6500;
+
+  --color-control-indicator-background: #0f0f31;
+  --color-control-indicator-background-subtle: #292962;
+
+  --color-status-lime-background: #1e2466;
+  --color-status-lime-text: #b9c2ff;
+  --color-status-rose-background: #3a1a22;
+  --color-status-rose-text: #ffb3bc;
+  --color-status-blue-background: #1e1e52;
+  --color-status-blue-text: #e4e6fd;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Stop the browser bounce past the end of the page, so the footer stays put. */
+html {
+  overscroll-behavior-y: none;
+  background-color: #f4f4fe;
+}
+
+.dark html,
+html:has(body.dark),
+html.dark {
+  background-color: #0f0f31;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.dark body {
+  @apply bg-night text-cream;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Astryx scopes a base colour onto every <p>; in this app a paragraph keeps
+   the colour of its container unless a utility sets one. */
+@layer utilities {
+  p {
+    color: inherit;
+  }
+}
+
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+button {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* Money reads as a tally, so the figures line up in every row. */
+.money {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent;
+}
+
+::selection {
+  background: #c9ceff;
+  color: #0f0f31;
+}
+
+.dark ::selection {
+  background: #2a3aff;
+  color: #f4f4fe;
+}
+
+/* --------------------------------------------------------------------------
+   The shelf: a compartment is a bordered panel that sits on a shelf line.
+   Elevation is declared once, as a border. No shadows on panels.
+   -------------------------------------------------------------------------- */
+.compartment {
+  @apply rounded-2xl border border-line bg-cream/60 dark:border-night-line dark:bg-night-soft;
+}
+
+/* A card lifts 2px under the pointer, as the skill's hover layer asks. */
+.card-lift {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: #a3a7e0;
+}
+
+.dark .card-lift:hover {
+  border-color: #44448a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+.shelf-line {
+  @apply border-t border-line dark:border-night-line;
+}
+
+/* The band: Bizz Blue, the same colour as the top nav. */
+.band {
+  background: #2a3aff;
+  color: #f4f4fe;
+}
+
+.dark .band {
+  background: #2333e6;
+  color: #f4f4fe;
+}
+
+/* The sign-in band: the stall photo, held down by Bizz Blue so the words read. */
+.band-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgb(42 58 255 / 76%) 0%, rgb(15 15 49 / 92%) 100%),
+    url('/images/signin-market.webp') center / cover no-repeat;
+}
+
+.dark .band-photo {
+  background:
+    linear-gradient(180deg, rgb(24 34 190 / 84%) 0%, rgb(10 10 38 / 94%) 100%),
+    url('/images/signin-market.webp') center / cover no-repeat;
+}
+
+/* A shelf item slots into place: one authored entrance, transform only. */
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slot {
+  animation: slot-in 460ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.slot-2 {
+  animation-delay: 90ms;
+}
+
+.slot-3 {
+  animation-delay: 180ms;
+}
+
+.slot-4 {
+  animation-delay: 270ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Skeleton loading. A pale block with one slow sweep of light.
+   -------------------------------------------------------------------------- */
+/* Inner scrollers stop at their own end and never pull the page with them. */
+.overscroll-contain {
+  overscroll-behavior: contain;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e4e6fd;
+}
+
+.dark .skeleton {
+  background: #1e1e52;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 60%), transparent);
+  animation: skeleton-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.dark .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgb(244 244 254 / 8%), transparent);
+}
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Kitchen tickets move column when staff press the button.
+   The ticket lifts off the old column, then settles into the next one.
+   Easing: a fast exit, a long exponential settle. Transform and opacity only.
+   -------------------------------------------------------------------------- */
+@keyframes ticket-leave {
+  to {
+    opacity: 0;
+    transform: translateX(14px) scale(0.97);
+  }
+}
+
+.ticket-leaving {
+  animation: ticket-leave 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes ticket-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.98);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes ticket-settle {
+  0% {
+    border-color: #2a3aff;
+    box-shadow: 0 10px 24px -16px rgb(15 15 49 / 45%);
+  }
+  100% {
+    border-color: #c9ccf5;
+    box-shadow: 0 0 0 0 rgb(15 15 49 / 0%);
+  }
+}
+
+.ticket-entering {
+  animation:
+    ticket-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    ticket-settle 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dark .ticket-entering {
+  animation:
+    ticket-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    ticket-settle-dark 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ticket-settle-dark {
+  0% {
+    border-color: #ffe35b;
+    box-shadow: 0 10px 24px -16px rgb(0 0 0 / 60%);
+  }
+  100% {
+    border-color: #2a2a5c;
+    box-shadow: 0 0 0 0 rgb(0 0 0 / 0%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-entering,
+  .dark .ticket-entering {
+    animation: none;
+  }
+
+  .ticket-leaving {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CTA motion. Each action moves in a way that fits what it does.
+   Transform and opacity only. Reduced motion removes all of it.
+   -------------------------------------------------------------------------- */
+.cta {
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+/* Every CTA steps up under the pointer, then presses on the click. The named
+   cta-* animations below run on the same property and settle back to this. */
+.cta:hover {
+  transform: translateY(-1px);
+}
+
+.cta:active {
+  transform: scale(0.98);
+}
+
+.cta-add:hover {
+  animation: cta-pop 300ms ease;
+}
+
+.cta-add:hover .cta-glyph {
+  transform: rotate(90deg);
+}
+
+@keyframes cta-pop {
+  0% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cta-glyph {
+  display: inline-block;
+  transition: transform 220ms ease;
+}
+
+.cta-send:hover {
+  animation: cta-rise 420ms ease;
+}
+
+.cta-pay:hover {
+  animation: cta-ring 620ms ease;
+}
+
+.cta-save:hover {
+  animation: cta-settle 300ms ease;
+}
+
+.cta-enter:hover {
+  animation: cta-step 320ms ease;
+}
+
+.cta-cancel:active {
+  animation: cta-shake 280ms ease;
+}
+
+@keyframes cta-rise {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -12px rgb(42 58 255 / 45%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes cta-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(42 58 255 / 35%);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgb(42 58 255 / 0%);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(42 58 255 / 0%);
+  }
+}
+
+@keyframes cta-settle {
+  0% {
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cta-step {
+  0% {
+    transform: translateX(0);
+  }
+  55% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes cta-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Splash: the Bizz Blue circle is a mask, not a box. It starts far larger
+   than the screen and closes to nothing at the centre. The yellow wordmark
+   keeps its size and is cut away by the closing edge.
+   -------------------------------------------------------------------------- */
+.splash-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--color-brand);
+  clip-path: circle(100vmax at 50% 50%);
+  will-change: clip-path;
+}
+
+.splash-veil[data-leaving='true'] {
+  animation: splash-close 800ms cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
+}
+
+@keyframes splash-close {
+  from {
+    clip-path: circle(100vmax at 50% 50%);
+  }
+  to {
+    clip-path: circle(0 at 50% 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-veil[data-leaving='true'] {
+    animation: none;
+    opacity: 0;
+  }
+
+  .cta:hover,
+  .cta:active {
+    animation: none;
+    transform: none;
+  }
+
+  .cta-add:hover .cta-glyph {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   App themes. Set by AppLayout from businesses.ui_theme on <html>.
+   The default Bizzku look needs no overrides.
+   -------------------------------------------------------------------------- */
+
+html[data-ui-theme='minimal'] {
+  --color-cream: #f4f4f4;
+  --color-cream-deep: #e6e6e6;
+  --color-paper: #fafafa;
+  --color-line: #c9c9c9;
+  --color-ink: #111111;
+  --color-ink-soft: #525252;
+  --color-primary-soft: #e5e5e5;
+  --color-brand: #111111;
+  --color-accent: #b42318;
+  --color-accent-deep: #7a1a12;
+  --color-accent-soft: #fde8e6;
+  --color-leaf: #1f513f;
+  --color-leaf-soft: #e2eee8;
+  --color-night: #161616;
+  --color-night-soft: #1e1e1e;
+  --color-night-line: #303030;
+  --color-background-full: #fafafa;
+  --color-background-primary-default: #ffffff;
+  --color-background-tertiary-default: #efefef;
+  --color-border-button-default: #c4c4c4;
+}
+
+html.dark[data-ui-theme='minimal'] {
+  /* Keep the light-on-dark token roles the rest of the app expects. Only the
+     night surfaces and the BoardUI tokens turn neutral grey in this theme. */
+  --color-night: #161616;
+  --color-night-soft: #1e1e1e;
+  --color-night-line: #343434;
+  --color-brand: #0d0d0d;
+  --color-accent: #f97066;
+  --color-accent-deep: #fda29b;
+  --color-accent-soft: #ffd6d1;
+  --color-leaf: #8fd3b4;
+  --color-leaf-soft: #c9f0dd;
+  --color-background-full: #121212;
+  --color-background-primary-default: #1e1e1e;
+  --color-background-primary-hover: #262626;
+  --color-background-primary-active: #2f2f2f;
+  --color-background-secondary-default: #1a1a1a;
+  --color-background-secondary-hover: #242424;
+  --color-background-tertiary-default: #282828;
+  --color-background-tertiary-hover: #333333;
+  --color-text-primary: #f4f4f4;
+  --color-text-secondary: #c9c9c9;
+  --color-text-tertiary: #adadad;
+  --color-text-placeholder: #949494;
+  --color-border-button-default: #454545;
+  --color-border-button-hover: #5e5e5e;
+  --color-border-button-active: #8a8a8a;
+  --color-border-focus-ring: #f4f4f4;
+  --color-status-lime-background: #163025;
+  --color-status-lime-text: #8fd3b4;
+  --color-status-rose-background: #3a1714;
+  --color-status-rose-text: #fda29b;
+  --color-status-blue-background: #282828;
+  --color-status-blue-text: #e0e0e0;
+  --color-control-indicator-background: #f4f4f4;
+  --color-control-indicator-background-subtle: #c9c9c9;
+}
+
+html[data-ui-theme='minimal']
+  :is(
+    .rounded-sm,
+    .rounded-md,
+    .rounded-lg,
+    .rounded-xl,
+    .rounded-2xl,
+    .rounded-3xl,
+    .rounded-full
+  ) {
+  border-radius: 0 !important;
+}
+
+html[data-ui-theme='minimal'] .cta,
+html[data-ui-theme='minimal'] .cta:hover,
+html[data-ui-theme='minimal'] .cta:active,
+html[data-ui-theme='minimal'] * {
+  animation: none !important;
+}
+
+html[data-ui-theme='minimal'] .cta:hover,
+html[data-ui-theme='minimal'] .cta:active,
+html[data-ui-theme='minimal'] .cta:hover .cta-glyph {
+  transform: none !important;
+}
+
+html[data-ui-theme='minimal'] .card-lift:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+html[data-ui-theme='minimal'] :is(article, section, aside, [class*='shadow-']) {
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Liquid Glass: clear panels over cool blue light.
+
+   The ground is a lit glass table: two cool light pools from the top corners
+   and one bounce from below. Panels are clear, not milky: a thin white rim, a
+   top specular line and a long low shadow place each one above the ground.
+   A panel inside another panel drops its blur and fill, so depth steps once
+   per level and never stacks two frosted layers.
+   -------------------------------------------------------------------------- */
+html[data-ui-theme='liquid_glass'] {
+  --color-cream: #eef5fd;
+  --color-cream-deep: #dce9f9;
+  --color-paper: #f7fbff;
+  --color-line: #c2d7ee;
+  --color-ink: #0c1c30;
+  --color-ink-soft: #3c546f;
+  --color-primary-soft: #d9e9fb;
+  --color-brand: #15598f;
+  --color-accent: #b4163c;
+  --color-accent-deep: #7f1130;
+  --color-accent-soft: #fde0e6;
+  --color-leaf: #0b5f57;
+  --color-leaf-soft: #cdf5ef;
+  --color-night: #08182b;
+  --color-night-soft: #0e2138;
+  --color-night-line: rgba(163, 195, 232, 0.26);
+  --color-background-full: #edf5ff;
+  --color-background-primary-default: rgba(255, 255, 255, 0.84);
+  --color-background-primary-hover: rgba(255, 255, 255, 0.96);
+  --color-background-primary-active: #e3eefc;
+  --color-background-secondary-default: rgba(235, 244, 255, 0.78);
+  --color-background-secondary-hover: rgba(223, 236, 252, 0.9);
+  --color-background-tertiary-default: #dbe9fb;
+  --color-background-tertiary-hover: #cde0f7;
+  --color-border-button-default: #a9c3e2;
+  --color-border-button-hover: #7fa5d1;
+  --color-border-button-active: #15598f;
+  --color-border-focus-ring: #1d6fd6;
+  color-scheme: light;
+  background-color: #edf5ff;
+}
+
+html.dark[data-ui-theme='liquid_glass'] {
+  --color-night: #08182b;
+  --color-night-soft: rgba(14, 33, 56, 0.74);
+  --color-night-line: rgba(160, 195, 235, 0.24);
+  --color-brand: #0b3c66;
+  --color-accent: #fb7185;
+  --color-accent-deep: #fecdd3;
+  --color-accent-soft: #ffd9dd;
+  --color-leaf: #5eead4;
+  --color-leaf-soft: #ccfbf1;
+  --color-background-full: #06121f;
+  --color-background-primary-default: rgba(19, 38, 64, 0.8);
+  --color-background-primary-hover: rgba(27, 49, 80, 0.92);
+  --color-background-primary-active: #24395c;
+  --color-background-secondary-default: rgba(14, 31, 54, 0.72);
+  --color-background-secondary-hover: rgba(22, 43, 72, 0.86);
+  --color-background-tertiary-default: #152944;
+  --color-background-tertiary-hover: #1c3556;
+  --color-text-primary: #eff6ff;
+  --color-text-secondary: #cadff5;
+  --color-text-tertiary: #a8c2dd;
+  --color-text-placeholder: #8ca7c5;
+  --color-border-button-default: rgba(158, 192, 230, 0.34);
+  --color-border-button-hover: rgba(181, 209, 240, 0.58);
+  --color-border-button-active: #dbeafe;
+  --color-border-focus-ring: #7dd3fc;
+  --color-status-lime-background: #0d3330;
+  --color-status-lime-text: #5eead4;
+  --color-status-rose-background: #3f1220;
+  --color-status-rose-text: #fecdd3;
+  --color-status-blue-background: #1b2f4d;
+  --color-status-blue-text: #dbeafe;
+  --color-control-indicator-background: #eff6ff;
+  --color-control-indicator-background-subtle: #cadff5;
+  color-scheme: dark;
+  background-color: #06121f;
+}
+
+html[data-ui-theme='liquid_glass'] body {
+  background:
+    radial-gradient(90rem 52rem at 10% -12%, #cbe3ff 0%, transparent 58%),
+    radial-gradient(68rem 42rem at 104% 2%, #cff1fb 0%, transparent 55%),
+    radial-gradient(70rem 44rem at 50% 116%, #dbe8ff 0%, transparent 60%),
+    linear-gradient(180deg, #e9f3ff 0%, #f7fbff 46%, #e4effd 100%);
+  background-attachment: fixed;
+}
+
+html.dark[data-ui-theme='liquid_glass'] body {
+  background:
+    radial-gradient(84rem 48rem at 8% -10%, #113a66 0%, transparent 60%),
+    radial-gradient(66rem 40rem at 102% 0%, #0b3452 0%, transparent 56%),
+    radial-gradient(70rem 44rem at 50% 118%, #0b2038 0%, transparent 60%),
+    linear-gradient(180deg, #06101c 0%, #0a1a2e 52%, #06101c 100%);
+  background-attachment: fixed;
+}
+
+html[data-ui-theme='liquid_glass'] :is(article, aside) {
+  background: linear-gradient(162deg, rgba(255, 255, 255, 0.78) 0%, rgba(243, 249, 255, 0.56) 100%);
+  border-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(108, 148, 200, 0.14),
+    0 1px 2px rgba(12, 44, 86, 0.05),
+    0 18px 40px -24px rgba(12, 52, 102, 0.4);
+}
+
+html.dark[data-ui-theme='liquid_glass'] :is(article, aside) {
+  background: linear-gradient(162deg, rgba(25, 48, 82, 0.72) 0%, rgba(10, 25, 45, 0.58) 100%);
+  border-color: rgba(164, 197, 238, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(208, 228, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 20px 44px -26px rgba(0, 0, 0, 0.8);
+}
+
+/* A panel inside a panel is cut glass, not a second sheet of blur. */
+html[data-ui-theme='liquid_glass'] :is(article, aside) :is(article, aside) {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+html.dark[data-ui-theme='liquid_glass'] :is(article, aside) :is(article, aside) {
+  background: rgba(16, 35, 60, 0.5);
+  border-color: rgba(164, 197, 238, 0.18);
+  box-shadow: inset 0 1px 0 rgba(208, 228, 255, 0.08);
+}
+
+html[data-ui-theme='liquid_glass'] .header-glass {
+  background: linear-gradient(180deg, rgba(22, 88, 144, 0.88) 0%, rgba(11, 55, 98, 0.84) 100%);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border-bottom: 1px solid rgba(198, 226, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 14px 34px -24px rgba(3, 24, 50, 0.85);
+}
+
+html.dark[data-ui-theme='liquid_glass'] .header-glass {
+  background: linear-gradient(180deg, rgba(13, 48, 82, 0.92) 0%, rgba(6, 24, 43, 0.9) 100%);
+  border-bottom-color: rgba(164, 197, 238, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(208, 228, 255, 0.1),
+    0 14px 34px -24px rgba(0, 0, 0, 0.9);
+}
+
+html[data-ui-theme='liquid_glass'] nav {
+  background-color: rgba(236, 245, 255, 0.6);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+html.dark[data-ui-theme='liquid_glass'] nav {
+  background-color: rgba(8, 22, 40, 0.62);
+}
+
+html[data-ui-theme='liquid_glass'] ::selection {
+  background: #b9d8ff;
+  color: #0b1b2e;
+}
+
+html.dark[data-ui-theme='liquid_glass'] ::selection {
+  background: #1d4f86;
+  color: #eaf4ff;
+}
+
+html[data-ui-theme='liquid_glass'] :is(button, input, a, [role='menuitem']) {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui-theme='liquid_glass'] :is(button, input, a, [role='menuitem']) {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------- /account plan cards */
+/* One quiet entrance for the two cards, then a lift on hover for pointers. */
+.plans-grid > * {
+  animation: plan-rise 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.plans-grid > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+@keyframes plan-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plan-card {
+    transition:
+      transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 200ms ease;
+  }
+
+  .plan-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -14px rgb(15 15 49 / 28%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plans-grid > * {
+    animation: none;
+  }
+
+  .plan-card,
+  .plan-card:hover {
+    transition: none;
+    transform: none;
+  }
+}

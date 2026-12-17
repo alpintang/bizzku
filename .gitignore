@@ -1,0 +1,49 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+coverage
+*.tsbuildinfo
+
+# Local environment and secrets
+*.local
+.env
+.env.*
+!.env.example
+.dev.vars
+supabase/functions/.env
+supabase/functions/.env.*
+
+# Tool caches and test output
+.playwright
+test-results
+playwright-report
+supabase/.branches
+supabase/.temp
+.wrangler
+
+# Native app shell (generated)
+android
+
+# Agent tooling and working notes
+.agents/
+.claude/
+.cursor/
+.freebuff/
+.hallmark/
+.impeccable/
+skills-lock.json
+AGENTS.md
+GEMINI.md
+
+# Design and business documents, not part of the app
+docs/
+public/docs/
+08_preorder_ai/
+
+# Demo and marketing video production
+video/
+
+# OS files
+.DS_Store
+Thumbs.db

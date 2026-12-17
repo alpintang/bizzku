@@ -1,0 +1,58 @@
+project_id = "dapurly"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+# Same rules as the hosted project and src/lib/password.ts: 10 characters with
+# a capital letter, a small letter and a number.
+minimum_password_length = 10
+password_requirements = "lower_upper_letters_digits"
+additional_redirect_urls = ["http://localhost:5173", "http://localhost:4173"]
+jwt_expiry = 3600
+
+[auth.email]
+enabled = true
+double_confirm_changes = true
+enable_confirmations = true
+
+# Platform admins must use a TOTP authenticator app. The local stack turns this
+# off by default, which makes mfa.enroll() fail with "MFA enroll is disabled".
+[auth.mfa]
+max_enrolled_factors = 10
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+# Bayarcash calls this function server to server, so it cannot carry a Supabase
+# token. The checksum with the API Secret Key is the proof instead.
+[functions.bayarcash-callback]
+verify_jwt = false
+
+# A customer at a table has no Supabase account. The order link token is the
+# secret, and the function only pays a held order for its stored amount.
+[functions.order-checkout]
+verify_jwt = false

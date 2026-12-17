@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+dist
+coverage
+supabase/.temp
+.agents
+.impeccable
+video

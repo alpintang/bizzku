@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6400 800" width="1600" height="200" role="img" aria-labelledby="title">
+  <title id="title">Rekacode wordmark</title>
+  <g fill="#EDF0F5" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="600" height="200"/>
+    <rect x="0" y="200" width="200" height="200"/>
+    <rect x="400" y="200" width="200" height="200"/>
+    <rect x="0" y="400" width="600" height="200"/>
+    <rect x="0" y="600" width="200" height="200"/>
+    <rect x="300" y="600" width="200" height="200"/>
+    <rect x="800" y="0" width="600" height="200"/>
+    <rect x="800" y="200" width="200" height="100"/>
+    <rect x="800" y="300" width="600" height="200"/>
+    <rect x="800" y="500" width="200" height="100"/>
+    <rect x="800" y="600" width="600" height="200"/>
+    <rect x="1600" y="0" width="200" height="300"/>
+    <rect x="2000" y="0" width="200" height="300"/>
+    <rect x="1600" y="300" width="400" height="200"/>
+    <rect x="1600" y="500" width="200" height="300"/>
+    <rect x="2000" y="500" width="200" height="300"/>
+    <rect x="2400" y="0" width="600" height="200"/>
+    <rect x="2400" y="200" width="200" height="200"/>
+    <rect x="2800" y="200" width="200" height="200"/>
+    <rect x="2400" y="400" width="600" height="200"/>
+    <rect x="2400" y="600" width="200" height="200"/>
+    <rect x="2800" y="600" width="200" height="200"/>
+    <rect x="3200" y="0" width="600" height="200"/>
+    <rect x="3200" y="200" width="200" height="400"/>
+    <rect x="3200" y="600" width="600" height="200"/>
+    <rect x="4000" y="0" width="185" height="185"/>
+    <rect x="4205" y="0" width="185" height="185"/>
+    <rect x="4410" y="0" width="185" height="185"/>
+    <rect x="4000" y="205" width="185" height="185"/>
+    <rect x="4615" y="205" width="185" height="185"/>
+    <rect x="4000" y="410" width="185" height="185"/>
+    <rect x="4615" y="410" width="185" height="185"/>
+    <rect x="4000" y="615" width="185" height="185"/>
+    <rect x="4205" y="615" width="185" height="185"/>
+    <rect x="4410" y="615" width="185" height="185"/>
+    <rect x="4615" y="615" width="185" height="185"/>
+    <rect x="5000" y="0" width="400" height="200"/>
+    <rect x="5000" y="200" width="200" height="400"/>
+    <rect x="5400" y="200" width="200" height="400"/>
+    <rect x="5000" y="600" width="400" height="200"/>
+    <rect x="5800" y="0" width="600" height="200"/>
+    <rect x="5800" y="200" width="200" height="100"/>
+    <rect x="5800" y="300" width="600" height="200"/>
+    <rect x="5800" y="500" width="200" height="100"/>
+    <rect x="5800" y="600" width="600" height="200"/>
+  </g>
+  <g fill="#305BFF" shape-rendering="crispEdges">
+    <rect x="4615" y="0" width="185" height="185"/>
+  </g>
+</svg>

@@ -1,0 +1,1185 @@
+/*
+ * The landing page, on the Bizzku brand.
+ * Cloud ground, Bizz Blue bands, Bizz Yellow as the spark.
+ * Bricolage Grotesque for headings and buttons, DM Sans for reading.
+ * Scoped to .lp so the rest of the app keeps its own look.
+ */
+.lp {
+  position: relative;
+
+  --lp-blue: #2a3aff;
+  --lp-blue-deep: #1c2ae0;
+  --lp-cloud: #f4f4fe;
+  --lp-lavender: #e4e6fd;
+  --lp-yellow: #ffe35b;
+  --lp-midnight: #0f0f31;
+  --lp-slate: #53557a;
+  --lp-alert: #c22b38;
+
+  --lp-heading: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  --lp-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+
+  font-family: var(--lp-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--lp-midnight);
+  background: var(--lp-cloud);
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+.lp *,
+.lp *::before,
+.lp *::after {
+  box-sizing: border-box;
+}
+
+/* The screenshots and photographs stay put: no drag, no text-style select. */
+.lp img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.lp :focus-visible {
+  outline: 3px solid var(--lp-blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.lp .on-blue :focus-visible,
+.lp .on-blue:focus-visible {
+  outline-color: var(--lp-yellow);
+}
+
+.lp-wrap {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ nav */
+
+/*
+ * The nav has no band of its own over the hero: it floats on the blue hero
+ * and stays on screen as the page scrolls. Once the hero is behind it, a blue
+ * wash and a soft blur keep the yellow links readable over the light sections.
+ */
+.lp-nav {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 20;
+  background: transparent;
+  color: var(--lp-yellow);
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+/* An anchor jump must not put the heading under the fixed nav. */
+.lp :is(section, div)[id] {
+  scroll-margin-top: 6rem;
+}
+
+.lp-nav[data-stuck='true'] {
+  background: rgb(42 58 255 / 94%);
+  box-shadow: 0 10px 24px -20px rgb(15 15 49 / 80%);
+  backdrop-filter: blur(10px);
+}
+
+.lp-nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.85rem;
+}
+
+.lp-logo {
+  grid-area: logo;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+}
+
+.lp-logo img {
+  height: 2rem;
+  width: auto;
+}
+
+.lp-nav-links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.lp-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  color: var(--lp-cloud);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.lp-nav-links a {
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    color 160ms ease;
+}
+
+.lp-nav-links a:hover {
+  background: rgb(255 227 91 / 16%);
+  color: var(--lp-yellow);
+  transform: translateY(-1px);
+}
+
+/* A nav link presses in on click, the same way the hero button does. */
+.lp-nav-links a:active {
+  transform: translateY(0) scale(0.95);
+  background: rgb(255 227 91 / 26%);
+}
+
+.lp-logo img,
+.lp-footer img {
+  transition: transform 200ms ease;
+}
+
+.lp-logo:hover img,
+.lp-footer a:hover img {
+  transform: scale(1.04);
+}
+
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 1.35rem;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--lp-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Every button answers the pointer: it steps up on hover, presses on click. */
+.lp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -16px rgb(15 15 49 / 85%);
+}
+
+.lp-btn:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+/* Yellow on blue: the primary action on the hero band. */
+.lp-btn-cream {
+  background: var(--lp-yellow);
+  color: var(--lp-blue-deep);
+}
+
+.lp-btn-cream:hover {
+  background: #fff0a0;
+}
+
+/* Blue on light: the main action on a pale section. */
+.lp-btn-green {
+  background: var(--lp-blue);
+  color: #ffffff;
+}
+
+.lp-btn-green:hover {
+  background: var(--lp-blue-deep);
+}
+
+.lp-btn-plus {
+  background: #ffffff;
+  color: var(--lp-blue);
+  border: 2px solid var(--lp-blue);
+}
+
+/* Bizz Yellow: the one loud colour on the page, kept for the main action. */
+.lp-btn-sambal {
+  background: var(--lp-yellow);
+  color: var(--lp-midnight);
+}
+
+.lp-btn-sambal:hover {
+  background: #fff0a0;
+  box-shadow: 0 14px 26px -14px rgb(255 227 91 / 70%);
+}
+
+/* The quiet second action: cloud outline on the blue band. */
+.lp-btn-ghost {
+  background: transparent;
+  color: var(--lp-cloud);
+  border: 2px solid rgb(244 244 254 / 50%);
+  padding-inline: 1.2rem;
+}
+
+.lp-btn-ghost:hover {
+  background: var(--lp-cloud);
+  color: var(--lp-blue-deep);
+  border-color: var(--lp-cloud);
+}
+
+.lp-btn-sm {
+  min-height: 44px;
+  padding-inline: 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* Wider screens: the links sit in the middle of the row. */
+@media (min-width: 48rem) {
+  .lp-nav-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .lp-logo {
+    grid-area: auto;
+    grid-column: 1;
+    margin-right: 0;
+    justify-self: start;
+  }
+
+  .lp-nav-links {
+    grid-area: auto;
+    grid-column: 2;
+    justify-content: center;
+  }
+
+  .lp-nav-inner > .lp-btn {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
+/* Phones: the logo and the button share the first row, links under them. */
+@media (max-width: 47.99rem) {
+  .lp-nav-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'logo cta'
+      'links links';
+  }
+
+  .lp-nav-inner > .lp-btn {
+    grid-area: cta;
+  }
+
+  .lp-nav-links {
+    justify-content: center;
+  }
+}
+
+/* ----------------------------------------------------------------- hero */
+
+/*
+ * The hero band: Bizz Blue ground. The stall photo stays behind a blue wash.
+ * The tablet cutout sits over the wash and lines up with the tablet in the
+ * photo. Both pictures share one box, one fit and one focus point, so the
+ * cutout always falls on the photo's own tablet. The words sit at the right edge.
+ */
+.lp-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--lp-blue);
+  color: var(--lp-cloud);
+  /* Phones: the wide photo runs edge to edge and fills the whole band. */
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.lp-hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* The tablet sits dead centre in the picture on a tall screen. */
+  --hero-focus: 31% 50%;
+}
+
+.lp-hero-photo,
+.lp-hero-tablet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-focus);
+}
+
+/* The blue sits between the photo and the cutout, never over the cutout. */
+.lp-hero-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(42 58 255 / 66%) 0%, rgb(15 15 49 / 86%) 100%),
+    linear-gradient(90deg, rgb(15 15 49 / 0%) 28%, rgb(15 15 49 / 60%) 100%);
+}
+
+.lp-hero-float {
+  position: absolute;
+  inset: 0;
+}
+
+.lp-hero-tablet {
+  -webkit-user-drag: none;
+  user-select: none;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 520ms ease;
+}
+
+/* Phones: the picture fades out behind the words, so every sentence reads on
+   any screen height. The veil follows the words, not the band. */
+@media (max-width: 47.99rem) {
+  .lp-hero-copy {
+    position: relative;
+  }
+
+  .lp-hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: -4.5rem -1.25rem -2.75rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgb(15 15 49 / 0%) 0%,
+      rgb(15 15 49 / 60%) 20%,
+      rgb(15 15 49 / 93%) 62%
+    );
+  }
+}
+
+/* A pointer on the tablet lifts the cutout off the photo's tablet. */
+.lp-hero[data-over-tablet='true'] .lp-hero-tablet {
+  transform: translate3d(0, -0.85rem, 0) scale(1.012);
+  filter: drop-shadow(0 22px 32px rgb(15 15 49 / 55%));
+}
+
+/* Faint concentric yellow rings from the top right corner. */
+.lp-rings {
+  position: absolute;
+  z-index: 1;
+  inset: -40% -10% auto auto;
+  width: 46rem;
+  height: 46rem;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    circle at 100% 0,
+    rgb(255 227 91 / 0%) 0,
+    rgb(255 227 91 / 0%) 3.4rem,
+    rgb(255 227 91 / 12%) 3.4rem,
+    rgb(255 227 91 / 12%) 3.55rem
+  );
+}
+
+.lp-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* Clear the fixed nav at the top, then sit on the bottom edge. */
+  padding-block: 8rem 2.75rem;
+}
+
+.lp-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.05rem;
+  max-width: 22rem;
+  text-align: end;
+}
+
+.lp-hero h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lp-heading);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 6.6vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--lp-yellow);
+}
+
+.lp-hero-lede {
+  /* Narrow enough that the line never reaches the tablet on wide screens. */
+  max-width: 22rem;
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--lp-cloud);
+  text-wrap: balance;
+}
+
+.lp-explore {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+/* -------------------------------------------------------- product frame */
+
+.lp-frame-band {
+  position: relative;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  background: transparent;
+}
+
+/*
+ * The tablet sits in a blue frame. The notes sit under it on a phone, and
+ * beside it on a wide screen, where hand-drawn lines point at the tablet.
+ */
+.lp-showcase {
+  position: relative;
+}
+
+.lp-frame {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--lp-blue);
+  border: 8px solid #ffffff;
+  border-radius: 36px;
+  box-shadow: 0 28px 60px rgb(15 15 49 / 22%);
+}
+
+.lp-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+.lp-cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Blue lines drawn over the frame, from each note to the tablet. */
+.lp-scribbles {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lp-scribbles path {
+  fill: none;
+  stroke: var(--lp-blue);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lp-card {
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 2px solid var(--lp-lavender);
+  border-radius: 20px;
+}
+
+.lp-card h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--lp-heading);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.lp-card p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--lp-slate);
+}
+
+/* ------------------------------------------------------------ statement */
+
+.lp-statement {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  background: var(--lp-cloud);
+  text-align: center;
+}
+
+.lp-statement p {
+  max-width: 22ch;
+  margin: 0 auto;
+  font-family: var(--lp-heading);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 5.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+/* One word in blue keeps the band from reading as plain dark on cloud. */
+.lp-statement em {
+  font-style: normal;
+  color: var(--lp-blue);
+}
+
+/* ------------------------------------------------------------- features */
+
+.lp-features {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.lp-feature {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.lp-feature-text h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--lp-heading);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 4vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.lp-feature-text p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  color: var(--lp-slate);
+}
+
+.lp-feature-text ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lp-feature-text li {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: 1rem;
+  color: var(--lp-midnight);
+}
+
+.lp-feature-text li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--lp-blue);
+}
+
+.lp-feature-shot {
+  order: -1;
+}
+
+.lp-feature-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+/* -------------------------------------------------------------- pricing */
+
+.lp-pricing {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background: var(--lp-lavender);
+}
+
+.lp-section-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--lp-heading);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+.lp-section-sub {
+  margin: 0 auto 2rem;
+  max-width: 44ch;
+  text-align: center;
+  color: var(--lp-slate);
+  font-size: 1.0625rem;
+}
+
+.lp-plans {
+  display: grid;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.lp-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  background: #ffffff;
+  border: 2px solid #cdd0f6;
+  border-radius: 24px;
+}
+
+.lp-plan-pro {
+  position: relative;
+  border-color: var(--lp-blue);
+  box-shadow: 0 18px 40px rgb(42 58 255 / 16%);
+}
+
+.lp-plan-badge {
+  position: absolute;
+  inset-block-start: -0.9rem;
+  inset-inline-end: 1.75rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: var(--lp-blue);
+  color: var(--lp-yellow);
+  font-family: var(--lp-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.lp-plan-name {
+  margin: 0;
+  font-family: var(--lp-heading);
+  font-weight: 700;
+  font-size: 1.375rem;
+}
+
+.lp-plan-price {
+  margin: 0;
+  font-family: var(--lp-heading);
+  font-weight: 800;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--lp-blue);
+}
+
+.lp-plan-price span {
+  font-family: var(--lp-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--lp-slate);
+}
+
+.lp-plan-lead {
+  margin: 0;
+  font-family: var(--lp-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--lp-midnight);
+}
+
+.lp-plan ul {
+  margin: 0.5rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 1rem;
+}
+
+.lp-plan li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.lp-tick {
+  flex: none;
+  transition: transform 200ms ease;
+  transform-origin: center;
+  margin-top: 0.2rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--lp-lavender);
+  color: var(--lp-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.lp-plan .lp-btn {
+  margin-top: auto;
+}
+
+.lp-plan {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.lp-plan:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 48px rgb(15 15 49 / 12%);
+}
+
+.lp-plan:hover .lp-tick {
+  transform: scale(1.14);
+}
+
+.lp-feature-shot img {
+  transition: transform 420ms ease;
+}
+
+.lp-feature:hover .lp-feature-shot img {
+  transform: scale(1.025);
+}
+
+.lp-qa summary:hover {
+  color: var(--lp-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn:hover,
+  .lp-btn:active,
+  .lp-nav-links a:hover,
+  .lp-nav-links a:active,
+  .lp-qa summary:active::after,
+  .lp-logo:hover img,
+  .lp-footer a:hover img,
+  .lp-plan:hover,
+  .lp-plan:hover .lp-tick,
+  .lp-feature:hover .lp-feature-shot img {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------ questions */
+
+.lp-questions {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background: var(--lp-cloud);
+}
+
+.lp-qa {
+  max-width: 44rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lp-qa details {
+  border: 2px solid #d3d6f7;
+  border-radius: 16px;
+  background: #ffffff;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.lp-qa details[open] {
+  border-color: var(--lp-blue);
+  box-shadow: 0 14px 28px -24px rgb(42 58 255 / 60%);
+}
+
+.lp-qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0.9rem 1.15rem;
+  cursor: pointer;
+  font-family: var(--lp-heading);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  list-style: none;
+  border-radius: 14px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.lp-qa summary:active {
+  background: rgb(42 58 255 / 6%);
+}
+
+.lp-qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-qa summary::after {
+  content: '+';
+  display: inline-block;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--lp-blue);
+  transition: transform 200ms ease;
+}
+
+.lp-qa summary:active::after {
+  transform: rotate(90deg) scale(1.15);
+}
+
+.lp-qa details[open] summary::after {
+  content: '–';
+  animation: lp-mark-in 220ms ease-out;
+}
+
+.lp-qa details p {
+  margin: 0;
+  padding: 0 1.15rem 1.15rem;
+  color: var(--lp-slate);
+  font-size: 1rem;
+}
+
+/* The answer drops in under its question when the row opens. */
+.lp-qa details[open] p {
+  animation: lp-answer-in 240ms ease-out both;
+}
+
+/* Chrome can grow the row to its full height instead of snapping open. */
+@supports selector(details::details-content) {
+  .lp-qa details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    interpolate-size: allow-keywords;
+    transition:
+      block-size 240ms ease,
+      content-visibility 240ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .lp-qa details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@keyframes lp-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lp-mark-in {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-qa summary::after,
+  .lp-qa summary:active::after {
+    transition: none;
+    transform: none;
+  }
+
+  .lp-qa details[open] p,
+  .lp-qa details[open] summary::after {
+    animation: none;
+  }
+
+  .lp-qa details::details-content {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------- footer */
+
+.lp-footer {
+  padding-block: 2.5rem;
+  background: var(--lp-blue);
+  color: var(--lp-cloud);
+}
+
+.lp-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lp-footer img {
+  height: 2rem;
+  width: auto;
+}
+
+.lp-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lp-footer .lp-footer-partner {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lp-footer .lp-footer-partner img {
+  height: 1.0625rem;
+}
+
+.lp-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.lp-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  color: var(--lp-cloud);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.lp-footer nav a:hover {
+  background: rgb(255 227 91 / 16%);
+  color: var(--lp-yellow);
+}
+
+.lp-footer small {
+  font-size: 0.9375rem;
+  color: var(--lp-lavender);
+}
+
+.lp-footer small a {
+  color: var(--lp-yellow);
+}
+
+/* ------------------------------------------------------------- wide view */
+
+@media (min-width: 48rem) {
+  .lp-wrap {
+    padding-inline: 2rem;
+  }
+
+  .lp-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .lp-feature-reverse .lp-feature-shot {
+    order: 1;
+  }
+
+  .lp-feature-shot {
+    order: 0;
+  }
+
+  .lp-plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+}
+
+/* Tablets: the whole photo shows above the words, so nothing is cropped. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .lp-hero {
+    min-height: 0;
+  }
+
+  .lp-hero-stage {
+    position: relative;
+    inset: auto;
+    margin-top: 6.25rem;
+    aspect-ratio: 4 / 3;
+    --hero-focus: 50% 50%;
+  }
+
+  .lp-hero-inner {
+    display: block;
+    min-height: 0;
+    padding-block: 1.75rem 2.75rem;
+  }
+
+  .lp-hero-copy {
+    max-width: none;
+  }
+}
+
+/*
+ * Wide screens: the photo fills the whole hero band, the words sit on its
+ * right, and the notes move beside the tablet with lines that point at it.
+ */
+@media (min-width: 64rem) {
+  /* The stage fills the band, so the whole tablet shows, centred on the band.
+     The band grows with the screen so the tablet never runs off the bottom. */
+  .lp-hero-stage {
+    position: absolute;
+    inset: 0;
+    margin-top: 0;
+    aspect-ratio: auto;
+    --hero-focus: 34% 30%;
+  }
+
+  .lp-hero {
+    min-height: max(38rem, 40vw);
+  }
+
+  .lp-hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: max(38rem, 40vw);
+    padding-block: 8.5rem 3.5rem;
+  }
+
+  .lp-hero-copy {
+    max-width: 28rem;
+  }
+
+  .lp-showcase {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr) 14rem;
+    grid-template-rows: auto auto;
+    gap: 0.75rem 1rem;
+    align-items: start;
+  }
+
+  .lp-frame {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .lp-cards {
+    display: contents;
+  }
+
+  .lp-card {
+    padding: 1rem;
+  }
+
+  .lp-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lp-card:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .lp-card:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .lp-scribbles {
+    display: block;
+  }
+}
+
+@media (min-width: 80rem) {
+  .lp-hero-copy {
+    max-width: 34rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *,
+  .lp *::before,
+  .lp *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .lp-hero[data-over-tablet='true'] .lp-hero-tablet {
+    transform: none;
+  }
+}
+
+/* The one page-load animation: the hero settles into place. */
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lp-hero-inner > * {
+  animation: lp-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lp-hero-inner > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.lp-hero-inner > :nth-child(3) {
+  animation-delay: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero-inner > * {
+    animation: none;
+  }
+}
+
+/* The Pro badge sits on the card edge, above the card's own border. */
+.lp-plan-pro {
+  overflow: visible;
+}

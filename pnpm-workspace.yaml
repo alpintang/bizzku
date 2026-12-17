@@ -1,0 +1,10 @@
+# wrangler ships a workerd binary and esbuild a native binary, so both need
+# their install script to run.
+allowBuilds:
+  esbuild: true
+  workerd: true
+  '@astryxdesign/core': true
+  '@astryxdesign/cli': true
+
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@7.0.15'
