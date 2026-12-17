@@ -50,15 +50,15 @@ One repository, one web codebase. Every route is lazy-loaded, so a customer on
 
 ## Checks
 
-| Command            | What it proves                                                          |
-| ------------------ | ----------------------------------------------------------------------- |
-| `pnpm typecheck`   | TypeScript strict passes                                                |
-| `pnpm lint`        | ESLint passes                                                           |
-| `pnpm format:check`| Prettier formatting passes                                              |
-| `pnpm test`        | Unit tests (money helpers)                                              |
-| `pnpm build`       | Production build, route chunks, service worker and manifest             |
-| `pnpm e2e`         | Playwright: sell a dish for cash and see it in the kitchen              |
-| `supabase test db` | pgTAP: tenant isolation, roles, pay gate, order numbers, counter orders |
+| Command             | What it proves                                                          |
+| ------------------- | ----------------------------------------------------------------------- |
+| `pnpm typecheck`    | TypeScript strict passes                                                |
+| `pnpm lint`         | ESLint passes                                                           |
+| `pnpm format:check` | Prettier formatting passes                                              |
+| `pnpm test`         | Unit tests (money helpers)                                              |
+| `pnpm build`        | Production build, route chunks, service worker and manifest             |
+| `pnpm e2e`          | Playwright: sell a dish for cash and see it in the kitchen              |
+| `supabase test db`  | pgTAP: tenant isolation, roles, pay gate, order numbers, counter orders |
 
 `supabase test db` needs the local stack running. CI runs every check in
 `.github/workflows/ci.yml`.
